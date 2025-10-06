@@ -4,7 +4,7 @@ import matplotlib.pyplot as plt
 
 # Simulation parameters
 dt = 0.01
-T_sim = 40.0
+T_sim = 60.0
 steps = int(T_sim/dt)
 
 # Aircraft parameters (toy)
@@ -20,15 +20,15 @@ vz = 0.0
 # Desired altitude profile
 def desired_altitude(t):
     if t < 5: return 0.0
-    if (t > 5) and (t < 10): return 60
-    if t < 20: return 120.0      # climb to 100 m
+    if (t >= 5) and (t <= 15): return 60
+    if (t > 15) and (t <= 50): return 120.0      # climb to 100 m
     return 50.0                  # then descend to 50 m
 
 # Simple PID for thrust (vertical)
-Kp, Ki, Kd = 1150.0, 64.2, 1275.0
+Kp, Ki, Kd = 1000.0, 60, 1275.0
 err_int = 0.0
 err_prev = 0.0
-thrust_min, thrust_max = 0.0, 20000.0
+thrust_min, thrust_max = 0.0, 15000.0
 
 # logs
 time = np.arange(0, T_sim, dt)
